@@ -20,9 +20,13 @@ const sizes = '(max-width: 639px) 90vw, (max-width: 999px) 45vw, 30vw';
 const frameCount = work.frames.length;
 // The card's slideshow starts on the series' preview frame
 const fromCover = [...work.frames.slice(work.coverIndex), ...work.frames.slice(0, work.coverIndex)];
+// Where the colour gathers around the card: fixed per work, so the wall doesn't repeat itself
+const spots = ['0% 0%', '100% 0%', '100% 100%', '0% 100%', '50% 0%', '100% 50%', '50% 100%', '0% 50%'];
+const hash = [...work.slug].reduce((h, c) => (h * 31 + c.charCodeAt(0)) >>> 0, 7);
+const spot = spots[hash % spots.length];
 ---
 
-<a href={`/work/${work.slug}`} class="card" data-tile style={{ '--edge': ch.color }}>
+<a href={`/work/${work.slug}`} class="card" data-tile style={{ '--edge': ch.color, '--spot': spot }}>
   <span class="tv screen">
     {!still && work.slideshow && frameCount > 1 ? (
       <Frames frames={fromCover} alt="" interval={work.interval} widths={[480, 800]} sizes={sizes} max={10} />
@@ -70,20 +74,22 @@ const fromCover = [...work.frames.slice(work.coverIndex), ...work.frames.slice(0
       linear-gradient(to bottom, transparent, #000 12px, #000 calc(100% - 12px), transparent);
     mask-composite: intersect;
   }
-  /* The contour: no line, but a soft cloud of colour behind the card's edge. The card's own colour
-     drifts into its neighbours (pink, violet, teal) around the edge, is blurred, then dithered by a
-     grain mask, so it dissolves into the black like a grainy gradient print. */
+  /* The contour: no line, but a calm cloud of one colour behind the card's edge, the channel colour
+     darkened toward black. It gathers on one side (--spot, fixed per work) and thins out around the
+     rest, blurred and dithered by fine grain, so it dissolves into the black like a grainy gradient print. */
   .card::before {
     content: '';
     position: absolute;
-    inset: -6px;
+    inset: -8px;
     z-index: -1;
     pointer-events: none;
-    background: conic-gradient(from 200deg, var(--edge), var(--red) 16%, var(--edge) 34%, var(--plum) 52%, var(--edge) 68%, var(--teal) 84%, var(--edge));
-    filter: blur(10px);
-    opacity: 0.95;
-    -webkit-mask: var(--grain-mask) 0 0 / 160px 160px;
-    mask: var(--grain-mask) 0 0 / 160px 160px;
+    background:
+      radial-gradient(100% 80% at var(--spot), color-mix(in srgb, var(--edge) 62%, var(--void)), transparent 80%),
+      color-mix(in srgb, var(--edge) 22%, var(--void));
+    filter: blur(12px);
+    opacity: 0.8;
+    -webkit-mask: var(--grain-mask) 0 0 / 320px 320px;
+    mask: var(--grain-mask) 0 0 / 320px 320px;
     transition: opacity 0.2s, inset 0.2s;
   }
   .screen { grid-area: screen; aspect-ratio: 4 / 3; border-color: var(--void); }
@@ -100,10 +106,10 @@ const fromCover = [...work.frames.slice(work.coverIndex), ...work.frames.slice(0
     top: 0;
     bottom: 0;
     width: 4px;
-    background: linear-gradient(to bottom, transparent, var(--edge) 30%, var(--red) 90%, transparent);
+    background: linear-gradient(to bottom, transparent, color-mix(in srgb, var(--edge) 75%, var(--void)) 35%, color-mix(in srgb, var(--edge) 75%, var(--void)) 65%, transparent);
     filter: blur(1.5px);
-    -webkit-mask: var(--grain-mask) 0 0 / 80px 80px;
-    mask: var(--grain-mask) 0 0 / 80px 80px;
+    -webkit-mask: var(--grain-mask) 0 0 / 160px 160px;
+    mask: var(--grain-mask) 0 0 / 160px 160px;
   }
   .title {
     text-shadow: -1px 0 2px var(--glitch-a), 1px 0 2px var(--glitch-b);
@@ -120,7 +126,7 @@ const fromCover = [...work.frames.slice(work.coverIndex), ...work.frames.slice(0
 
   /* Lift; the colour cloud swells; the picture misregisters */
   .card:hover, .card:focus-visible { transform: translate(-3px, -3px); outline: none; }
-  .card:hover::before, .card:focus-visible::before { inset: -11px; opacity: 1; }
+  .card:hover::before, .card:focus-visible::before { inset: -12px; opacity: 1; }
   .card:hover .screen :global(img), .card:focus-visible .screen :global(img) { filter: url(#rgb-split); animation: jolt 0.3s steps(3) 1; }
   @keyframes jolt {
     0% { transform: translateX(0); }
