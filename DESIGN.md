@@ -13,19 +13,20 @@ RGB-split images, slices of picture slipping sideways.
 It sits between the site's first version (cyber HUD on black) and its second (Japanese print on
 paper): the darkness and glitch of the first, the print graphics and restraint of the second.
 
-**Old film and worn paper** (December 2026, from the artist's references: blurred letterforms on
-film, halftone sunset landscapes, scanline flowers). Organic, not slick. The ground is black, like
+**Old film, calm grainy colour** (December 2026, from the artist's references: blurred letterforms on
+film, grainy gradient posters). Organic, calm, not slick. The ground is black, like
 the dark between frames of an old film: faint grain, a few specks of dust and two hairline scratches
 that jitter slowly, all subtle and *behind* the content. Contours are never drawn lines: they are
 soft clouds of colour dithered by fine grain, like a grainy gradient print (card edges, the bar beside
-a title, the channel rings), drifting from the channel colour into its neighbours. Rules fade out at
+a title, the channel rings). One colour per card, its channel colour toned dark, never a rainbow;
+each card gathers its glow on a different side (`--spot`), so the wall does not repeat. Rules fade out at
 their ends. Text stays as it is: soft magenta and teal fringes on titles, no neon.
 
 | Source | What we take |
 |---|---|
 | Constructed kanji posters (black, cream, red dots) | Heavy display type, red/cream on black, Japanese set vertically |
 | Retro poster grids (coral, teal, yellow, violet on black) | Black poster cards, accent colour by channel |
-| Blurred letterforms on film, halftone posters, old paper | Film grain and dust on the black ground, worn card edges, soft colour fringes, dotted rules |
+| Blurred letterforms on film, halftone posters, old paper | Film grain and dust on the black ground, soft single-colour grainy contours, soft colour fringes, dotted rules |
 | Soft phosphor green | Mint as the accent: labels, focus, small highlights |
 | Vertical poster type | Katakana and Japanese names set vertically (`tategaki`) |
 | The artist's own CRT work | Glitches, on images and display type only |
@@ -78,7 +79,7 @@ Japanese faces load only the subsets the page uses (unicode-range), so phones fe
 - **TV pictogram** (`.tv`) — 5px cream bezel (void on cards), 20px corners. The bezel's colour runs
   slightly, pink left, teal right. *Inside* the screen only: film grain, faint scanlines, a vignette
   and colour fringes creeping in from the sides.
-- **Poster card** — a work: a dark panel with feathered edges over a soft cloud of colour (`::before`: a conic gradient of the channel colour drifting into pink, violet and teal, blurred, dithered by `--grain-mask`), so the contour dissolves into the black; on hover the cloud swells, katakana with a slight glow, title with a fine pink/teal fringe, the title bar fading out at both ends, TV screen, vertical pixel katakana (DotGothic16) in the
+- **Poster card** — a work: a dark panel with feathered edges over a soft cloud of colour (`::before`: the channel colour mixed dark with `--void`, a dim even haze plus a radial glow at a per-work `--spot` chosen from the slug, blurred, dithered by `--grain-mask`), so the contour dissolves into the black; on hover the cloud swells, katakana with a slight glow, title with a fine pink/teal fringe, the title bar fading out at both ends, TV screen, vertical pixel katakana (DotGothic16) in the
   accent down the right edge, compact English title (0.95rem) beside an accent bar, pixel meta line.
 - **Tategaki** (`.tategaki`) — vertical Japanese: work titles in katakana, channel names
   (画像 映像 展示 紹介), 紹介 on About.
