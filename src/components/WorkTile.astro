@@ -51,11 +51,13 @@ const fromCover = [...work.frames.slice(work.coverIndex), ...work.frames.slice(0
     color: var(--cream);
     text-decoration: none;
     min-width: 0;
+    /* A soft glow of the accent around the card, like phosphor bleeding past the edge */
+    box-shadow: 0 0 22px -10px var(--edge);
     transition: transform 0.15s, box-shadow 0.15s;
   }
   .screen { grid-area: screen; aspect-ratio: 4 / 3; border-color: var(--void); }
   /* Pixel katakana, as under the logo in the footer */
-  .kana { grid-area: kana; font-family: var(--font-pixel); font-size: 1rem; letter-spacing: 0.12em; color: var(--edge); align-self: start; max-height: 100%; overflow: hidden; }
+  .kana { grid-area: kana; font-family: var(--font-pixel); font-size: 1rem; letter-spacing: 0.12em; color: var(--edge); text-shadow: 0 0 8px color-mix(in srgb, var(--edge) 45%, transparent); align-self: start; max-height: 100%; overflow: hidden; }
 
   /* Compact caption: a short bar in the card colour, then title and meta */
   .foot { grid-area: foot; display: grid; gap: 1px; padding-left: 10px; border-left: 3px solid var(--edge); min-width: 0; }
@@ -72,7 +74,7 @@ const fromCover = [...work.frames.slice(work.coverIndex), ...work.frames.slice(0
   .meta { font-family: var(--font-pixel); font-size: var(--step--2); color: var(--cream-soft); }
 
   /* Lift onto an offset block in the card colour; the picture misregisters */
-  .card:hover, .card:focus-visible { transform: translate(-4px, -4px); box-shadow: 4px 4px 0 var(--edge); outline: none; }
+  .card:hover, .card:focus-visible { transform: translate(-4px, -4px); box-shadow: 4px 4px 0 var(--edge), 0 0 26px -8px var(--edge); outline: none; }
   .card:hover .screen :global(img), .card:focus-visible .screen :global(img) { filter: url(#rgb-split); animation: jolt 0.3s steps(3) 1; }
   @keyframes jolt {
     0% { transform: translateX(0); }

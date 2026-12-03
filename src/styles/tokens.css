@@ -1,24 +1,25 @@
 /* NEO TOKYO design tokens — see DESIGN.md for usage rules.
-   Cyber Bauhaus: black ground, cream ink, spot-colour accents, katakana, glitches on images and type. */
+   Cyber Bauhaus in faded analog colour: soft film black, paper cream, dusty spot colours like
+   worn print and CRT phosphor, katakana, glitches on images and type. */
 :root {
   color-scheme: dark;
 
   /* Ground and ink */
-  --void: #0b0a09;
-  --panel: #171513;
-  --cream: #efe6cf;
-  --cream-soft: #a39b8b;
-  --rule: #3a3631;
+  --void: #110f13;
+  --panel: #1b1820;
+  --cream: #ebe2cc;
+  --cream-soft: #a69d90;
+  --rule: #3a3440;
 
-  /* Signal dot and the cyber accent */
-  --red: #ec3b2c;
-  --mint: #36f2a8;
+  /* Signal dot (sunset coral) and the cyber accent (soft phosphor green) */
+  --red: #e2694f;
+  --mint: #8ed9bd;
 
-  /* Bauhaus spot colours */
-  --teal: #1fa08f;
-  --mustard: #e0ad1f;
-  --plum: #8a55b0;
-  --lime: #c3d633;
+  /* Spot colours, faded like old print: seafoam, butter yellow, dusty violet, olive */
+  --teal: #5bb3a4;
+  --mustard: #dcc46a;
+  --plum: #9580d6;
+  --lime: #c4c766;
 
   /* Channel colours */
   --ch-image: var(--mustard);
@@ -26,9 +27,9 @@
   --ch-installation: var(--red);
   --ch-about: var(--plum);
 
-  /* Glitch: the two offset channels used on type and images */
-  --glitch-a: rgb(236 59 44 / 0.85);
-  --glitch-b: rgb(54 242 168 / 0.75);
+  /* Glitch: the two offset channels used on type and images (magenta and teal, softly bled) */
+  --glitch-a: rgb(226 104 160 / 0.6);
+  --glitch-b: rgb(91 179 164 / 0.6);
 
   /* Type */
   --font-logo: 'Aliens Among Us', 'Dela Gothic One', 'Arial Black', sans-serif;
