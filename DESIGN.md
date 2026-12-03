@@ -13,17 +13,18 @@ RGB-split images, slices of picture slipping sideways.
 It sits between the site's first version (cyber HUD on black) and its second (Japanese print on
 paper): the darkness and glitch of the first, the print graphics and restraint of the second.
 
-**Bleeding analog light** (December 2026, from the artist's references: blurred, glowing letterforms
-on film, halftone sunset landscapes, scanline flowers). Colour is light that smears: no hard edges.
-Card frames, screen bezels, menu circles and titles glow and spread into magenta and teal fringes;
-rules fade out at their ends; soft clouds of coloured light sit behind the page on a blue-black
-ground; screens carry film grain and a vignette.
+**Old film and worn paper** (December 2026, from the artist's references: blurred letterforms on
+film, halftone sunset landscapes, scanline flowers). Organic, not slick. The ground is black, like
+the dark between frames of an old film: faint grain, a few specks of dust and two hairline scratches
+that jitter slowly, all subtle and *behind* the content. Lines are worn: card edges fade in and out
+along their length like old print, rules fade out at their ends. Colour runs only a little: soft
+magenta and teal fringes on titles and bezels, faint glows, no neon.
 
 | Source | What we take |
 |---|---|
 | Constructed kanji posters (black, cream, red dots) | Heavy display type, red/cream on black, Japanese set vertically |
 | Retro poster grids (coral, teal, yellow, violet on black) | Black poster cards, accent colour by channel |
-| Blurred glowing letterforms on film, halftone sunset posters | Bleeding edges and titles, colour haze behind the page, dotted rules |
+| Blurred letterforms on film, halftone posters, old paper | Film grain and dust on the black ground, worn card edges, soft colour fringes, dotted rules |
 | Soft phosphor green | Mint as the accent: labels, focus, small highlights |
 | Vertical poster type | Katakana and Japanese names set vertically (`tategaki`) |
 | The artist's own CRT work | Glitches, on images and display type only |
@@ -37,16 +38,17 @@ Dark only, by design.
 
 | Token | Hex | Role |
 |---|---|---|
-| `--void` | `#0e0d17` | Blue-black film ground: page background; ink on filled controls. |
-| `--panel` | `#171522` | Raised dark surfaces, dark poster card (a little see-through, so the haze shows). |
+| `--void` | `#0b0a09` | Black film ground: page background; ink on filled controls. |
+| `--panel` | `#15130f` | Raised dark surfaces, dark poster card (solid: the film texture stays on the ground). |
 | `--cream` | `#ebe2cc` | Paper cream: text, TV bezels. |
 | `--cream-soft` | `#a69d90` | Secondary text and labels (7:1 on void). |
-| `--rule` | violet at 22% | Faint rules; the menu rules fade out at both ends, dotted under section headings. |
-| `--red` | `#ea5f86` | Washed magenta-pink: signal dot, Installation channel. |
+| `--rule` | cream at 18% | Faint rules; the menu rules fade out at both ends, dotted under section headings. |
+| `--red` | `#df7290` | Faded pink: signal dot, Installation channel. |
 | `--mint` | `#8fe3c4` | Soft phosphor green: small labels, focus ring, katakana under the logo. |
-| `--teal` `--mustard` `--plum` `--lime` | `#45bdb8` `#d9d257` `#8a74e6` `#c4c766` | Spot colours as washed-out light (cyan teal, acid yellow, violet, olive): channels and cards. |
-| `--glitch-a` `--glitch-b` | magenta, teal at 80% | The two colour fringes of every bleed (titles, bezels, screen sides). |
-| `--bleed` `--bleed-blur` | 3px, 7px | How far a fringe shifts and how soft it is. |
+| `--teal` `--mustard` `--plum` `--lime` | `#62b3aa` `#d6cb6c` `#9184d4` `#c4c766` | Spot colours faded like old print (teal, yellow, violet, olive): channels and cards. |
+| `--glitch-a` `--glitch-b` | pink, teal at 50% | The two colour fringes (titles, bezels, screen sides). |
+| `--bleed` `--bleed-blur` | 2px, 4px | How far a fringe shifts and how soft it is. |
+| `--worn` | noise mask | Makes a line fade in and out along its length, like old print (card edges). |
 
 Channel colours: ① Image mustard · ② Video teal · ③ Installation red · ④ About plum.
 
@@ -72,27 +74,28 @@ Japanese faces load only the subsets the page uses (unicode-range), so phones fe
   The large version sits on two lines at line-height 1.15 (the face's capitals fill 1.03em and
   collide at tighter leading), with `サイボーグ・ジャングル` in mint DotGothic16 under it.
   The app icon, favicon and launch screen use the same white-on-black logo, traced from the font.
-- **TV pictogram** (`.tv`) — 5px cream bezel (void on cards), 20px corners. The bezel glows and
-  smears magenta left, teal right. *Inside* the screen only: film grain, faint scanlines, a vignette
+- **TV pictogram** (`.tv`) — 5px cream bezel (void on cards), 20px corners. The bezel's colour runs
+  slightly, pink left, teal right. *Inside* the screen only: film grain, faint scanlines, a vignette
   and colour fringes creeping in from the sides.
-- **Poster card** — a work: dark card with no hard edge, its accent glowing around and into it and hazing in from the top corner, katakana with a bloom, title with a magenta/teal fringe, the title bar fading out at both ends, TV screen, vertical pixel katakana (DotGothic16) in the
+- **Poster card** — a work: dark card whose accent edge is worn (`--worn` mask: it fades in and out like old print), a faint stain of the accent in the top corner, katakana with a slight glow, title with a fine pink/teal fringe, the title bar fading out at both ends, TV screen, vertical pixel katakana (DotGothic16) in the
   accent down the right edge, compact English title (0.95rem) beside an accent bar, pixel meta line.
 - **Tategaki** (`.tategaki`) — vertical Japanese: work titles in katakana, channel names
   (画像 映像 展示 紹介), 紹介 on About.
 - **Circled numbers** — ① ② ③ ④ for channels; the current channel is a filled tab in its colour.
 - **Channel disc** — big filled circle with the channel number.
 - **Dimension line** — `← 4:3 →` under a work's screen.
-- **Hero title** — under the home hero screen, off the picture: a glowing dot, "Now showing" in
-  mint pixel type, the work's title in bleeding display type. Never a bar over the picture.
-- **Background haze** — `body::after`, fixed behind the content: blurred clouds of pink, teal,
-  violet and yellow light on the blue-black ground. Behind, never over, the page.
-- **Current channel** — a soft glow of its colour fading to the tab's edges, number in a lit disc.
+- **Hero title** — under the home hero screen, off the picture: a pink dot, "Now showing" in mint
+  pixel type, the work's title in display type. Never a bar over the picture.
+- **Film ground** — `body::after`, fixed *behind* the content (z-index -1): faint grain, a few dust
+  specks and two hairline scratches that jitter in steps, with a slight flicker. Subtle; still under
+  reduced motion; never over the page.
+- **Current channel** — a soft wash of its colour fading to the tab's edges, number in a filled disc.
 
 ## Glitch
 
 | Where | Effect |
 |---|---|
-| Display type | `.glitch-type`: magenta left / teal right text-shadow (`--bleed` offset, `--bleed-blur` blur) plus a soft cream halo. |
+| Display type | `.glitch-type`: pink left / teal right text-shadow (`--bleed` offset, `--bleed-blur` blur). |
 | Hero image | Every 6 s two slices of the picture slip sideways and split into RGB for ~0.4 s. |
 | Slideshow cut | Each new frame lands with a 0.18 s RGB-split jolt. |
 | Card hover (desktop) | Card lifts onto an offset block in its accent; the picture RGB-splits and jolts. |
