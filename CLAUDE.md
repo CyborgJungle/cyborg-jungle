@@ -16,8 +16,8 @@
   Medium is always: "A combination of analog video mixers and home-built analog effect modules. All results are captured via CRT TV monitors."
   Texts stay abstract: no literal step-by-step picture description (e.g. "one diamond at a time").
 - About 95% of visitors use a phone: design and test at 375px first. Glitches go on images and
-  display type only. The one thing across the whole page is the light film grain (`html::after`,
-  the artist's request); no other filter or overlay; no blue HUD.
+  display type only — never a filter or overlay across the whole page (a grain overlay was tried in
+  December 2026 and removed as too aggressive); no blue HUD.
 - Works are ordered by their `order` field; every project is named `Subject` + six digits, except commissioned music videos (`Cut_ - Song`, katakana of that title). No glyph marks.
 - Edit work files with a YAML parser, never by line/regex replacement: Pages CMS writes long values as
   multi-line folded YAML, and a one-line replace leaves fragments that break the build.
