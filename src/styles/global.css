@@ -51,7 +51,7 @@ body::after {
     radial-gradient(circle 1px at 42% 66%, color-mix(in srgb, var(--cream) 28%, transparent), transparent),
     radial-gradient(circle 1.2px at 27% 72%, color-mix(in srgb, var(--cream) 22%, transparent), transparent),
     radial-gradient(circle 1px at 72% 39%, color-mix(in srgb, var(--cream) 24%, transparent), transparent),
-    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0.92  0 0 0 0 0.89  0 0 0 0 0.8  0 0 0 0.07 -0.025'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23g)'/%3E%3C/svg%3E");
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0.92  0 0 0 0 0.89  0 0 0 0 0.8  0 0 0 0.1 -0.03'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23g)'/%3E%3C/svg%3E");
   animation: film 1.6s steps(1) infinite;
 }
 @keyframes film {
@@ -61,6 +61,27 @@ body::after {
   50% { transform: translate(-0.6%, 1.6%); opacity: 0.92; }
   67% { transform: translate(1.4%, -0.4%); opacity: 1; }
   83% { transform: translate(-1%, -1.4%); opacity: 0.88; }
+}
+
+/* Film over everything: a light grey grain laid across the whole site, images and text included,
+   which lifts the black slightly (washed out, like a projected print) and makes it crunchy. It never
+   takes taps, and jitters with the film ground. */
+html::after {
+  content: '';
+  position: fixed;
+  inset: -20%;
+  z-index: 2147483000;
+  pointer-events: none;
+  background: var(--film-grain) 0 0 / 220px 220px;
+  opacity: var(--film-grain-strength);
+  animation: grain 0.9s steps(1) infinite;
+}
+@keyframes grain {
+  0% { transform: translate(0, 0); }
+  20% { transform: translate(-3%, 2%); }
+  40% { transform: translate(2%, -3%); }
+  60% { transform: translate(-1%, 4%); }
+  80% { transform: translate(3%, -1%); }
 }
 
 /* A black band behind the phone's status bar, so scrolled content never runs under the clock */

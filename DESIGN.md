@@ -31,7 +31,8 @@ their ends. Text stays as it is: soft magenta and teal fringes on titles, no neo
 | Vertical poster type | Katakana and Japanese names set vertically (`tategaki`) |
 | The artist's own CRT work | Glitches, on images and display type only |
 
-**Rules of restraint:** no filter or overlay across the whole page; glitches live on images and
+**Rules of restraint:** the only thing laid over the whole page is the light film grain (`html::after`,
+asked for by the artist, December 2026); no other filter or overlay. Glitches live on images and
 display type. No blue HUD, crosshair, timecode or boot screen.
 
 ## Colour
@@ -90,7 +91,16 @@ Japanese faces load only the subsets the page uses (unicode-range), so phones fe
   pixel type, the work's title in display type. Never a bar over the picture.
 - **Film ground** — `body::after`, fixed *behind* the content (z-index -1): faint grain, a few dust
   specks and two hairline scratches that jitter in steps, with a slight flicker. Subtle; still under
-  reduced motion; never over the page.
+  reduced motion.
+- **Film grain** — `html::after`, fixed *over* everything, never takes taps: grey grain
+  (`--film-grain`, strength `--film-grain-strength`, 0.11) with light and dark specks, which lifts the
+  black slightly so it reads washed out, like a projected print, and makes images and type crunchy.
+  Jitters in steps; still under reduced motion.
+- **Fading rules** — section, footer and step rules use `border-image: var(--rule-fade) 1`, fading
+  out at both ends.
+- **Channel disc** — the big number on a channel page sits in a soft grainy glow of its colour.
+- **Work titles** — break between words, never inside one: the type shrinks to fit the longest word
+  (`--chars`, container units).
 - **Current channel** — a soft wash of its colour fading to the tab's edges, number in a filled disc.
 
 ## Glitch

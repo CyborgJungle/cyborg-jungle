@@ -47,7 +47,7 @@ const { active } = Astro.props;
     border-top: var(--stroke) solid var(--rule);
     border-bottom: var(--stroke) solid var(--rule);
     /* The rules fade out at both ends instead of stopping hard */
-    border-image: linear-gradient(90deg, transparent, var(--rule) 15%, var(--rule) 85%, transparent) 1;
+    border-image: var(--rule-fade) 1;
   }
   li + li { border-left: var(--stroke) solid var(--rule); }
   a[href]:not(.home) {

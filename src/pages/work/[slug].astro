@@ -48,6 +48,9 @@ const igPost = work.video && shortcodeOf(work.video) ? work.video : undefined;
 const frameStyle = { aspectRatio: aspect, maxWidth: `min(100%, calc(70vh * ${w / h}))` };
 const paragraphs = work.description?.split(/\n\s*\n/) ?? [];
 const alt = work.alt ?? work.title;
+// Titles break between words, never inside one ("SUBJECT861 / 649"): the type shrinks to fit the
+// longest word, a display-font capital being about 0.9em wide.
+const longestWord = (t: string) => Math.max(...t.split(/\s+/).map((w) => w.length));
 const total = frames.length + (showVideo ? 1 : 0);
 const pad2 = (n: number) => String(n).padStart(2, '0');
 
@@ -73,7 +76,7 @@ const rows = [
 
     <header class="title-block">
       <div class="tt">
-        <h1 class="glitch-type">{work.title}</h1>
+        <h1 class="glitch-type" style={{ '--chars': longestWord(work.title) }}>{work.title}</h1>
         <p class="meta"><span class="dot" aria-hidden="true"></span>{ch.label} · {work.year}{frames.length > 1 && ` · ${frames.length} frames`}{showVideo && ' + video'}</p>
       </div>
       {work.kana && <span class="kana tategaki" lang="ja">{work.kana}</span>}
@@ -180,8 +183,8 @@ const rows = [
 
     {prev && next && (
       <nav class="step" aria-label={`More ${ch.label.toLowerCase()}`}>
-        <a href={`/work/${prev.slug}`} data-step="prev"><span class="label">← Previous</span><span class="t">{prev.title}</span></a>
-        <a href={`/work/${next.slug}`} data-step="next"><span class="label">Next →</span><span class="t">{next.title}</span></a>
+        <a href={`/work/${prev.slug}`} data-step="prev"><span class="label">← Previous</span><span class="t" style={{ '--chars': longestWord(prev.title) }}>{prev.title}</span></a>
+        <a href={`/work/${next.slug}`} data-step="next"><span class="label">Next →</span><span class="t" style={{ '--chars': longestWord(next.title) }}>{next.title}</span></a>
       </nav>
     )}
   </article>
@@ -249,8 +252,8 @@ const rows = [
   .step { grid-area: step; }
 
   .title-block { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: start; gap: 14px; }
-  .tt { min-width: 0; }
-  h1 { font-size: var(--step-3); overflow-wrap: anywhere; }
+  .tt { min-width: 0; container-type: inline-size; }
+  h1 { font-size: min(var(--step-3), 100cqi / (var(--chars) * 0.9)); }
   .kana { font-size: clamp(1.2rem, 5vw, 1.6rem); color: var(--ch); }
   .meta { display: flex; align-items: center; gap: 8px; margin: 8px 0 0; color: var(--cream-soft); font-size: var(--step--1); font-family: var(--font-pixel); }
   .dot { width: 10px; height: 10px; border-radius: 50%; background: var(--ch); }
@@ -355,10 +358,10 @@ const rows = [
   }
   .spec dd { margin: 0; min-width: 0; }
 
-  .step { display: grid; grid-template-columns: 1fr 1fr; border-top: var(--stroke) solid var(--rule); margin-top: 12px; }
-  .step a { display: grid; gap: 4px; padding: 16px 12px 16px 0; text-decoration: none; min-width: 0; }
+  .step { display: grid; grid-template-columns: 1fr 1fr; border-top: var(--stroke) solid var(--rule); border-image: var(--rule-fade) 1; margin-top: 12px; }
+  .step a { display: grid; gap: 4px; padding: 16px 12px 16px 0; text-decoration: none; min-width: 0; container-type: inline-size; }
   .step a + a { text-align: right; padding: 16px 0 16px 12px; border-left: var(--stroke) solid var(--rule); }
-  .step .t { font-family: var(--font-display); text-transform: uppercase; font-size: var(--step-1); line-height: 1.05; overflow-wrap: anywhere; }
+  .step .t { font-family: var(--font-display); text-transform: uppercase; font-size: min(var(--step-1), 100cqi / (var(--chars) * 0.9)); line-height: 1.05; }
   .step a:hover .t { color: var(--ch); }
 
   @media (min-width: 1000px) {

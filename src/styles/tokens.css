@@ -60,5 +60,10 @@
 
   /* Grain: a fine speckle mask. Laid over a blurred colour it dithers the fade into soft grain,
      like a grainy gradient print, so contours dissolve instead of ending in a line. */
+  /* Grey film grain over the whole site (html::after): light and dark specks, constant alpha */
+  --film-grain: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='f'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.95' numOctaves='3' seed='4' stitchTiles='stitch'/%3E%3CfeColorMatrix values='1.8 0 0 0 -0.35  1.8 0 0 0 -0.35  1.8 0 0 0 -0.35  0 0 0 0 1'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23f)'/%3E%3C/svg%3E");
+  --film-grain-strength: 0.11;
+  /* A rule that fades out at both ends instead of stopping hard */
+  --rule-fade: linear-gradient(90deg, transparent, var(--rule) 15%, var(--rule) 85%, transparent);
   --grain-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='320' height='320'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='1.3' numOctaves='2' seed='11' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  1.7 0 0 0 -0.2'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23g)'/%3E%3C/svg%3E");
 }

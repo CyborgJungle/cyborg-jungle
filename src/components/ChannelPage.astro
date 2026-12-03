@@ -64,6 +64,20 @@ const list = await worksIn(Astro.props.id);
     font-family: var(--font-display);
     font-size: clamp(2.2rem, 11vw, 4.4rem);
     line-height: 1;
+    position: relative;
+    isolation: isolate;
+  }
+  /* The disc sits in a soft grainy glow of its colour, like the channel rings */
+  .num::before {
+    content: '';
+    position: absolute;
+    inset: -18%;
+    z-index: -1;
+    border-radius: 50%;
+    background: radial-gradient(closest-side, color-mix(in srgb, var(--ch) 60%, var(--void)) 55%, transparent);
+    filter: blur(6px);
+    -webkit-mask: var(--grain-mask) 0 0 / 160px 160px;
+    mask: var(--grain-mask) 0 0 / 160px 160px;
   }
   .titles { grid-area: titles; min-width: 0; container-type: inline-size; }
   /* Scales with the screen, and shrinks a long channel name ("Installation") to fit beside the number:
@@ -71,7 +85,7 @@ const list = await worksIn(Astro.props.id);
   h1 { font-size: min(clamp(1.5rem, 7vw, 3rem), 100cqi / (var(--chars) * 0.9)); white-space: nowrap; }
   .titles p { margin: 6px 0 0; color: var(--cream-soft); max-width: 46ch; }
   .jp { grid-area: jp; font-size: clamp(1.4rem, 6vw, 2.2rem); color: var(--ch); justify-self: center; }
-  .bar { padding-bottom: 10px; border-bottom: var(--stroke) solid var(--rule); }
+  .bar { padding-bottom: 10px; border-bottom: var(--stroke) solid var(--rule); border-image: var(--rule-fade) 1; }
 
 
   .grid { margin-top: 20px; display: grid; grid-template-columns: 1fr; gap: 20px; }
