@@ -13,11 +13,17 @@ RGB-split images, slices of picture slipping sideways.
 It sits between the site's first version (cyber HUD on black) and its second (Japanese print on
 paper): the darkness and glitch of the first, the print graphics and restraint of the second.
 
+**Faded analog colour** (December 2026, from the artist's references: soft risograph-like posters,
+halftone sunset landscapes, scanline flowers). Nothing is neon: the colours are dusty and warm, as
+if printed on old paper or glowing through worn CRT phosphor. Colours bleed softly instead of
+splitting hard, screens carry film grain, and cream paper bands hold labels.
+
 | Source | What we take |
 |---|---|
 | Constructed kanji posters (black, cream, red dots) | Heavy display type, red/cream on black, Japanese set vertically |
-| Retro poster grids (red, teal, mustard, plum, lime on black) | Black poster cards, accent colour by channel |
-| *The Pictograms* cover (neon green on black) | Mint as the cyber accent: labels, focus, small highlights |
+| Retro poster grids (coral, teal, yellow, violet on black) | Black poster cards, accent colour by channel |
+| Halftone sunset posters, risograph type, cream paper strips | Faded spot colours, dotted rules, a cream band for the hero title |
+| Soft phosphor green | Mint as the accent: labels, focus, small highlights |
 | Vertical poster type | Katakana and Japanese names set vertically (`tategaki`) |
 | The artist's own CRT work | Glitches, on images and display type only |
 
@@ -30,14 +36,15 @@ Dark only, by design.
 
 | Token | Hex | Role |
 |---|---|---|
-| `--void` | `#0b0a09` | Page background; ink on light poster cards. |
-| `--panel` | `#171513` | Raised dark surfaces, dark poster card. |
-| `--cream` | `#efe6cf` | Text, TV bezels and rules on dark. |
-| `--cream-soft` | `#a39b8b` | Secondary text and labels (7:1 on void). |
-| `--rule` | `#3a3631` | Hairline rules on void. |
-| `--red` | `#ec3b2c` | Signal dot, Image channel, glitch channel A. |
-| `--mint` | `#36f2a8` | Cyber accent: small labels, focus ring, katakana under the logo, glitch channel B. |
-| `--teal` `--mustard` `--plum` `--lime` | `#1fa08f` `#e0ad1f` `#8a55b0` `#c3d633` | Bauhaus spot colours: card accents and channels. |
+| `--void` | `#110f13` | Soft film black: page background; ink on the cream band. |
+| `--panel` | `#1b1820` | Raised dark surfaces, dark poster card. |
+| `--cream` | `#ebe2cc` | Paper cream: text, TV bezels, rules on dark, the hero title band. |
+| `--cream-soft` | `#a69d90` | Secondary text and labels (7:1 on void). |
+| `--rule` | `#3a3440` | Rules on void (dotted under section headings); small labels on cream. |
+| `--red` | `#e2694f` | Sunset coral: signal dot, Installation channel. |
+| `--mint` | `#8ed9bd` | Soft phosphor green: small labels, focus ring, katakana under the logo. |
+| `--teal` `--mustard` `--plum` `--lime` | `#5bb3a4` `#dcc46a` `#9580d6` `#c4c766` | Faded spot colours (seafoam, butter yellow, dusty violet, olive): channels and cards. |
+| `--glitch-a` `--glitch-b` | magenta, teal at 60% | The two channels of the soft colour bleed on display type. |
 
 Channel colours: ① Image mustard · ② Video teal · ③ Installation red · ④ About plum.
 
@@ -63,21 +70,23 @@ Japanese faces load only the subsets the page uses (unicode-range), so phones fe
   The large version sits on two lines at line-height 1.15 (the face's capitals fill 1.03em and
   collide at tighter leading), with `サイボーグ・ジャングル` in mint DotGothic16 under it.
   The app icon, favicon and launch screen use the same white-on-black logo, traced from the font.
-- **TV pictogram** (`.tv`) — 5px cream bezel (void on cards), 20px corners, faint scanlines *inside*
-  the screen only.
-- **Poster card** — a work: black card with a 2px accent edge, TV screen, vertical pixel katakana (DotGothic16) in the
+- **TV pictogram** (`.tv`) — 5px cream bezel (void on cards), 20px corners; *inside* the screen
+  only: film grain, faint scanlines and a soft vignette, so every picture sits behind analog glass.
+- **Poster card** — a work: black card with a 2px accent edge and a faint glow of the accent around it, katakana with a soft bloom, TV screen, vertical pixel katakana (DotGothic16) in the
   accent down the right edge, compact English title (0.95rem) beside an accent bar, pixel meta line.
 - **Tategaki** (`.tategaki`) — vertical Japanese: work titles in katakana, channel names
   (画像 映像 展示 紹介), 紹介 on About.
 - **Circled numbers** — ① ② ③ ④ for channels; the current channel is a filled tab in its colour.
 - **Channel disc** — big filled circle with the channel number.
 - **Dimension line** — `← 4:3 →` under a work's screen.
+- **Hero title band** — under the home hero screen, a solid cream band: coral dot, "Now showing"
+  in small pixel type, the work's title in display type below it. Never a translucent bar on the picture.
 
 ## Glitch
 
 | Where | Effect |
 |---|---|
-| Display type | `.glitch-type`: red left / mint right text-shadow (2–3px). |
+| Display type | `.glitch-type`: magenta left / teal right text-shadow, 2px offset with a 3px blur, so the colours bleed softly. |
 | Hero image | Every 6 s two slices of the picture slip sideways and split into RGB for ~0.4 s. |
 | Slideshow cut | Each new frame lands with a 0.18 s RGB-split jolt. |
 | Card hover (desktop) | Card lifts onto an offset block in its accent; the picture RGB-splits and jolts. |
