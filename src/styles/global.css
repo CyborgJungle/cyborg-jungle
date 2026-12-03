@@ -31,7 +31,22 @@ html {
 body {
   margin: 0;
   min-height: 100vh;
-  background: var(--void);
+}
+
+/* The ground: dark blue-black with soft clouds of coloured light behind everything, like the
+   glow around an old screen. It sits behind the content (z-index -1); nothing is laid over the page. */
+body::after {
+  content: '';
+  position: fixed;
+  inset: -10vh -10vw;
+  z-index: -1;
+  pointer-events: none;
+  background:
+    radial-gradient(40% 30% at 88% 6%, color-mix(in srgb, var(--red) 26%, transparent), transparent 70%),
+    radial-gradient(45% 35% at 4% 42%, color-mix(in srgb, var(--teal) 22%, transparent), transparent 70%),
+    radial-gradient(50% 35% at 70% 96%, color-mix(in srgb, var(--mustard) 12%, transparent), transparent 70%),
+    radial-gradient(40% 30% at 30% 78%, color-mix(in srgb, var(--plum) 14%, transparent), transparent 70%);
+  filter: blur(20px);
 }
 
 /* A black band behind the phone's status bar, so scrolled content never runs under the clock */
@@ -57,8 +72,14 @@ h1, h2, h3 {
   margin: 0;
 }
 
-/* Display type carries a soft two-channel misregistration, the colours bleeding like a worn tape */
-.glitch-type { text-shadow: -2px 0 3px var(--glitch-a), 2px 0 3px var(--glitch-b); }
+/* Display type bleeds: two colour channels spread out either side and a soft halo of light,
+   like letters printed on worn film or glowing on a CRT */
+.glitch-type {
+  text-shadow:
+    calc(var(--bleed) * -1) 0 var(--bleed-blur) var(--glitch-a),
+    var(--bleed) 0 var(--bleed-blur) var(--glitch-b),
+    0 0 18px color-mix(in srgb, var(--cream) 30%, transparent);
+}
 
 img { max-width: 100%; display: block; }
 [hidden] { display: none !important; }
@@ -113,6 +134,11 @@ img { max-width: 100%; display: block; }
   border-radius: var(--tv-radius);
   background: var(--panel);
   isolation: isolate;
+  /* The bezel glows and its light smears into colour on either side */
+  box-shadow:
+    calc(var(--bleed) * -1) 0 var(--bleed-blur) var(--glitch-a),
+    var(--bleed) 0 var(--bleed-blur) var(--glitch-b),
+    0 0 26px color-mix(in srgb, var(--cream) 22%, transparent);
 }
 .tv > img, .tv > svg, .tv > iframe, .tv > picture, .tv > video {
   position: absolute;
@@ -131,12 +157,14 @@ img { max-width: 100%; display: block; }
   z-index: 3;
 }
 .tv::before {
-  opacity: 0.1;
+  opacity: 0.14;
   background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
 }
 .tv::after {
+  /* Colour fringes creep in from the screen's sides */
+  box-shadow: inset 10px 0 18px -10px var(--glitch-a), inset -10px 0 18px -10px var(--glitch-b);
   background:
-    radial-gradient(ellipse at center, transparent 58%, color-mix(in srgb, var(--void) 55%, transparent) 100%),
+    radial-gradient(ellipse at center, transparent 50%, color-mix(in srgb, var(--void) 65%, transparent) 100%),
     repeating-linear-gradient(to bottom, color-mix(in srgb, var(--void) 14%, transparent) 0 1px, transparent 1px 3px);
 }
 

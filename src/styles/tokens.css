@@ -5,20 +5,20 @@
   color-scheme: dark;
 
   /* Ground and ink */
-  --void: #110f13;
-  --panel: #1b1820;
+  --void: #0e0d17;
+  --panel: #171522;
   --cream: #ebe2cc;
   --cream-soft: #a69d90;
-  --rule: #3a3440;
+  --rule: rgb(160 150 210 / 0.22);
 
-  /* Signal dot (sunset coral) and the cyber accent (soft phosphor green) */
-  --red: #e2694f;
-  --mint: #8ed9bd;
+  /* Signal dot (washed magenta-pink) and the cyber accent (soft phosphor green) */
+  --red: #ea5f86;
+  --mint: #8fe3c4;
 
-  /* Spot colours, faded like old print: seafoam, butter yellow, dusty violet, olive */
-  --teal: #5bb3a4;
-  --mustard: #dcc46a;
-  --plum: #9580d6;
+  /* Spot colours as glowing, washed-out light: cyan teal, acid yellow, violet, olive */
+  --teal: #45bdb8;
+  --mustard: #d9d257;
+  --plum: #8a74e6;
   --lime: #c4c766;
 
   /* Channel colours */
@@ -28,8 +28,8 @@
   --ch-about: var(--plum);
 
   /* Glitch: the two offset channels used on type and images (magenta and teal, softly bled) */
-  --glitch-a: rgb(226 104 160 / 0.6);
-  --glitch-b: rgb(91 179 164 / 0.6);
+  --glitch-a: rgb(236 72 160 / 0.8);
+  --glitch-b: rgb(60 196 206 / 0.8);
 
   /* Type */
   --font-logo: 'Aliens Among Us', 'Dela Gothic One', 'Arial Black', sans-serif;
@@ -53,4 +53,8 @@
   --tv-radius: 20px;
   --tv-bezel: 5px;
   --stroke: 1.5px;
+
+  /* Bleed: how far colour spreads past an edge, like light smearing on a CRT or old film */
+  --bleed: 3px;
+  --bleed-blur: 7px;
 }

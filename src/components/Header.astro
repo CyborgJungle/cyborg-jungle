@@ -46,6 +46,8 @@ const { active } = Astro.props;
     grid-template-columns: repeat(4, 1fr);
     border-top: var(--stroke) solid var(--rule);
     border-bottom: var(--stroke) solid var(--rule);
+    /* The rules fade out at both ends instead of stopping hard */
+    border-image: linear-gradient(90deg, transparent, var(--rule) 15%, var(--rule) 85%, transparent) 1;
   }
   li + li { border-left: var(--stroke) solid var(--rule); }
   a[href]:not(.home) {
@@ -61,11 +63,12 @@ const { active } = Astro.props;
     line-height: 1.1;
     text-align: center;
   }
-  .circled { color: var(--ch); }
+  .circled { color: var(--ch); box-shadow: 0 0 10px -1px var(--ch), inset 0 0 8px -2px var(--ch); text-shadow: 0 0 8px var(--ch); }
   .jp { font-family: var(--font-pixel); font-size: var(--step--2); color: var(--cream-soft); font-weight: 400; }
-  a[aria-current='page'] { background: var(--ch); color: var(--void); }
-  a[aria-current='page'] .circled { background: var(--void); border-color: var(--void); color: var(--ch); }
-  a[aria-current='page'] .jp { color: var(--void); }
+  /* The current channel glows in its colour, fading out to the edges instead of a hard fill */
+  a[aria-current='page'] { background: radial-gradient(closest-side, color-mix(in srgb, var(--ch) 55%, transparent), color-mix(in srgb, var(--ch) 12%, transparent) 70%, transparent); text-shadow: 0 0 10px var(--ch); }
+  a[aria-current='page'] .circled { background: var(--ch); border-color: var(--ch); color: var(--void); text-shadow: none; box-shadow: 0 0 16px 2px var(--ch); }
+  a[aria-current='page'] .jp { color: var(--cream); }
 
   @media (min-width: 820px) {
     nav { width: auto; }

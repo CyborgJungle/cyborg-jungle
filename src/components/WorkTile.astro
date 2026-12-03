@@ -46,22 +46,28 @@ const fromCover = [...work.frames.slice(work.coverIndex), ...work.frames.slice(0
     grid-template-areas: 'screen kana' 'foot kana';
     gap: 10px;
     padding: 10px;
-    background: var(--panel);
-    border: 2px solid var(--edge);
+    /* A haze of the accent colour seeps into the card from its corner */
+    background:
+      radial-gradient(120% 70% at 100% 0%, color-mix(in srgb, var(--edge) 16%, transparent), transparent 60%),
+      color-mix(in srgb, var(--panel) 88%, transparent);
+    border: 1px solid color-mix(in srgb, var(--edge) 35%, transparent);
     color: var(--cream);
     text-decoration: none;
     min-width: 0;
-    /* A soft glow of the accent around the card, like phosphor bleeding past the edge */
-    box-shadow: 0 0 22px -10px var(--edge);
+    /* No hard line: the edge glows and bleeds outward and inward, like light on film */
+    box-shadow:
+      0 0 22px -1px color-mix(in srgb, var(--edge) 50%, transparent),
+      inset 0 0 22px -2px color-mix(in srgb, var(--edge) 55%, transparent);
     transition: transform 0.15s, box-shadow 0.15s;
   }
-  .screen { grid-area: screen; aspect-ratio: 4 / 3; border-color: var(--void); }
+  .screen { grid-area: screen; aspect-ratio: 4 / 3; border-color: var(--void); box-shadow: 0 0 14px -2px color-mix(in srgb, var(--edge) 50%, transparent); }
   /* Pixel katakana, as under the logo in the footer */
-  .kana { grid-area: kana; font-family: var(--font-pixel); font-size: 1rem; letter-spacing: 0.12em; color: var(--edge); text-shadow: 0 0 8px color-mix(in srgb, var(--edge) 45%, transparent); align-self: start; max-height: 100%; overflow: hidden; }
+  .kana { grid-area: kana; font-family: var(--font-pixel); font-size: 1rem; letter-spacing: 0.12em; color: var(--edge); text-shadow: 0 0 2px var(--edge), 0 0 12px color-mix(in srgb, var(--edge) 70%, transparent); align-self: start; max-height: 100%; overflow: hidden; }
 
   /* Compact caption: a short bar in the card colour, then title and meta */
-  .foot { grid-area: foot; display: grid; gap: 1px; padding-left: 10px; border-left: 3px solid var(--edge); min-width: 0; }
+  .foot { grid-area: foot; display: grid; gap: 1px; padding-left: 10px; border-left: 3px solid var(--edge); border-image: linear-gradient(to bottom, transparent, var(--edge) 30%, var(--edge) 70%, transparent) 1; min-width: 0; }
   .title {
+    text-shadow: -1.5px 0 4px var(--glitch-a), 1.5px 0 4px var(--glitch-b);
     font-family: var(--font-display);
     font-size: 0.95rem;
     line-height: 1.1;
@@ -74,7 +80,7 @@ const fromCover = [...work.frames.slice(work.coverIndex), ...work.frames.slice(0
   .meta { font-family: var(--font-pixel); font-size: var(--step--2); color: var(--cream-soft); }
 
   /* Lift onto an offset block in the card colour; the picture misregisters */
-  .card:hover, .card:focus-visible { transform: translate(-4px, -4px); box-shadow: 4px 4px 0 var(--edge), 0 0 26px -8px var(--edge); outline: none; }
+  .card:hover, .card:focus-visible { transform: translate(-4px, -4px); box-shadow: 4px 4px 14px color-mix(in srgb, var(--edge) 60%, transparent), 0 0 30px -2px var(--edge), inset 0 0 20px -4px var(--edge); outline: none; }
   .card:hover .screen :global(img), .card:focus-visible .screen :global(img) { filter: url(#rgb-split); animation: jolt 0.3s steps(3) 1; }
   @keyframes jolt {
     0% { transform: translateX(0); }
