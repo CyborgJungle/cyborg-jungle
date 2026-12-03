@@ -63,11 +63,24 @@ const { active } = Astro.props;
     line-height: 1.1;
     text-align: center;
   }
-  .circled { color: var(--ch); box-shadow: 0 0 6px -3px var(--ch); }
+  /* Channel numbers sit in a soft, grainy ring of their colour instead of a drawn circle */
+  .circled { color: var(--ch); border-color: transparent; position: relative; isolation: isolate; }
+  .circled::before {
+    content: '';
+    position: absolute;
+    inset: -3px;
+    z-index: -1;
+    border-radius: 50%;
+    background: radial-gradient(closest-side, transparent 58%, var(--ch) 76%, transparent 100%);
+    filter: blur(1px);
+    -webkit-mask: var(--grain-mask) 0 0 / 60px 60px;
+    mask: var(--grain-mask) 0 0 / 60px 60px;
+  }
   .jp { font-family: var(--font-pixel); font-size: var(--step--2); color: var(--cream-soft); font-weight: 400; }
   /* The current channel glows in its colour, fading out to the edges instead of a hard fill */
   a[aria-current='page'] { background: radial-gradient(closest-side, color-mix(in srgb, var(--ch) 30%, transparent), color-mix(in srgb, var(--ch) 8%, transparent) 70%, transparent); }
-  a[aria-current='page'] .circled { background: var(--ch); border-color: var(--ch); color: var(--void); box-shadow: 0 0 8px -2px var(--ch); }
+  a[aria-current='page'] .circled { color: var(--void); }
+  a[aria-current='page'] .circled::before { background: radial-gradient(closest-side, var(--ch) 62%, transparent 100%); }
   a[aria-current='page'] .jp { color: var(--cream); }
 
   @media (min-width: 820px) {

@@ -16,9 +16,10 @@ paper): the darkness and glitch of the first, the print graphics and restraint o
 **Old film and worn paper** (December 2026, from the artist's references: blurred letterforms on
 film, halftone sunset landscapes, scanline flowers). Organic, not slick. The ground is black, like
 the dark between frames of an old film: faint grain, a few specks of dust and two hairline scratches
-that jitter slowly, all subtle and *behind* the content. Lines are worn: card edges fade in and out
-along their length like old print, rules fade out at their ends. Colour runs only a little: soft
-magenta and teal fringes on titles and bezels, faint glows, no neon.
+that jitter slowly, all subtle and *behind* the content. Contours are never drawn lines: they are
+soft clouds of colour dithered by fine grain, like a grainy gradient print (card edges, the bar beside
+a title, the channel rings), drifting from the channel colour into its neighbours. Rules fade out at
+their ends. Text stays as it is: soft magenta and teal fringes on titles, no neon.
 
 | Source | What we take |
 |---|---|
@@ -48,7 +49,7 @@ Dark only, by design.
 | `--teal` `--mustard` `--plum` `--lime` | `#62b3aa` `#d6cb6c` `#9184d4` `#c4c766` | Spot colours faded like old print (teal, yellow, violet, olive): channels and cards. |
 | `--glitch-a` `--glitch-b` | pink, teal at 50% | The two colour fringes (titles, bezels, screen sides). |
 | `--bleed` `--bleed-blur` | 2px, 4px | How far a fringe shifts and how soft it is. |
-| `--worn` | noise mask | Makes a line fade in and out along its length, like old print (card edges). |
+| `--grain-mask` | noise mask | Laid over a blurred colour, dithers its fade into fine grain (card contours, title bars, channel rings, dots). |
 
 Channel colours: ① Image mustard · ② Video teal · ③ Installation red · ④ About plum.
 
@@ -77,11 +78,11 @@ Japanese faces load only the subsets the page uses (unicode-range), so phones fe
 - **TV pictogram** (`.tv`) — 5px cream bezel (void on cards), 20px corners. The bezel's colour runs
   slightly, pink left, teal right. *Inside* the screen only: film grain, faint scanlines, a vignette
   and colour fringes creeping in from the sides.
-- **Poster card** — a work: dark card whose accent edge is worn (`--worn` mask: it fades in and out like old print), a faint stain of the accent in the top corner, katakana with a slight glow, title with a fine pink/teal fringe, the title bar fading out at both ends, TV screen, vertical pixel katakana (DotGothic16) in the
+- **Poster card** — a work: a dark panel with feathered edges over a soft cloud of colour (`::before`: a conic gradient of the channel colour drifting into pink, violet and teal, blurred, dithered by `--grain-mask`), so the contour dissolves into the black; on hover the cloud swells, katakana with a slight glow, title with a fine pink/teal fringe, the title bar fading out at both ends, TV screen, vertical pixel katakana (DotGothic16) in the
   accent down the right edge, compact English title (0.95rem) beside an accent bar, pixel meta line.
 - **Tategaki** (`.tategaki`) — vertical Japanese: work titles in katakana, channel names
   (画像 映像 展示 紹介), 紹介 on About.
-- **Circled numbers** — ① ② ③ ④ for channels; the current channel is a filled tab in its colour.
+- **Circled numbers** — ① ② ③ ④ for channels, each in a soft grainy ring of its colour (no drawn circle); the current channel's ring fills into a grainy disc.
 - **Channel disc** — big filled circle with the channel number.
 - **Dimension line** — `← 4:3 →` under a work's screen.
 - **Hero title** — under the home hero screen, off the picture: a pink dot, "Now showing" in mint

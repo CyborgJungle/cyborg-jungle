@@ -47,33 +47,64 @@ const fromCover = [...work.frames.slice(work.coverIndex), ...work.frames.slice(0
     gap: 10px;
     padding: 10px;
     position: relative;
-    /* A faint stain of the accent colour in the corner, like ink soaked into old paper */
-    background:
-      radial-gradient(120% 70% at 100% 0%, color-mix(in srgb, var(--edge) 8%, transparent), transparent 60%),
-      var(--panel);
-    border: 1px solid color-mix(in srgb, var(--edge) 22%, transparent);
+    isolation: isolate;
     color: var(--cream);
     text-decoration: none;
     min-width: 0;
-    box-shadow: 0 0 12px -6px color-mix(in srgb, var(--edge) 45%, transparent);
-    transition: transform 0.15s, box-shadow 0.15s;
+    transition: transform 0.2s;
   }
-  /* The edge line, worn: it fades in and out along its length like old print on paper */
+  /* The card itself: a dark panel over the colour cloud, its edges feathered so the colour fades in */
+  .card::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    background: var(--panel);
+    pointer-events: none;
+    -webkit-mask:
+      linear-gradient(to right, transparent, #000 12px, #000 calc(100% - 12px), transparent),
+      linear-gradient(to bottom, transparent, #000 12px, #000 calc(100% - 12px), transparent);
+    -webkit-mask-composite: source-in;
+    mask:
+      linear-gradient(to right, transparent, #000 12px, #000 calc(100% - 12px), transparent),
+      linear-gradient(to bottom, transparent, #000 12px, #000 calc(100% - 12px), transparent);
+    mask-composite: intersect;
+  }
+  /* The contour: no line, but a soft cloud of colour behind the card's edge. The card's own colour
+     drifts into its neighbours (pink, violet, teal) around the edge, is blurred, then dithered by a
+     grain mask, so it dissolves into the black like a grainy gradient print. */
   .card::before {
     content: '';
     position: absolute;
-    inset: -1px;
-    border: 2px solid color-mix(in srgb, var(--edge) 85%, transparent);
+    inset: -6px;
+    z-index: -1;
     pointer-events: none;
-    -webkit-mask: var(--worn) 0 0 / 240px 240px;
-    mask: var(--worn) 0 0 / 240px 240px;
+    background: conic-gradient(from 200deg, var(--edge), var(--red) 16%, var(--edge) 34%, var(--plum) 52%, var(--edge) 68%, var(--teal) 84%, var(--edge));
+    filter: blur(10px);
+    opacity: 0.95;
+    -webkit-mask: var(--grain-mask) 0 0 / 160px 160px;
+    mask: var(--grain-mask) 0 0 / 160px 160px;
+    transition: opacity 0.2s, inset 0.2s;
   }
   .screen { grid-area: screen; aspect-ratio: 4 / 3; border-color: var(--void); }
   /* Pixel katakana, as under the logo in the footer */
   .kana { grid-area: kana; font-family: var(--font-pixel); font-size: 1rem; letter-spacing: 0.12em; color: var(--edge); text-shadow: 0 0 5px color-mix(in srgb, var(--edge) 35%, transparent); align-self: start; max-height: 100%; overflow: hidden; }
 
   /* Compact caption: a short bar in the card colour, then title and meta */
-  .foot { grid-area: foot; display: grid; gap: 1px; padding-left: 10px; border-left: 3px solid var(--edge); border-image: linear-gradient(to bottom, transparent, color-mix(in srgb, var(--edge) 80%, transparent) 25%, color-mix(in srgb, var(--edge) 80%, transparent) 75%, transparent) 1; min-width: 0; }
+  .foot { grid-area: foot; position: relative; display: grid; gap: 1px; padding-left: 12px; min-width: 0; }
+  /* The bar beside the title, soft and grainy, fading out at both ends */
+  .foot::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    top: 0;
+    bottom: 0;
+    width: 4px;
+    background: linear-gradient(to bottom, transparent, var(--edge) 30%, var(--red) 90%, transparent);
+    filter: blur(1.5px);
+    -webkit-mask: var(--grain-mask) 0 0 / 80px 80px;
+    mask: var(--grain-mask) 0 0 / 80px 80px;
+  }
   .title {
     text-shadow: -1px 0 2px var(--glitch-a), 1px 0 2px var(--glitch-b);
     font-family: var(--font-display);
@@ -87,8 +118,9 @@ const fromCover = [...work.frames.slice(work.coverIndex), ...work.frames.slice(0
   }
   .meta { font-family: var(--font-pixel); font-size: var(--step--2); color: var(--cream-soft); }
 
-  /* Lift onto an offset block in the card colour; the picture misregisters */
-  .card:hover, .card:focus-visible { transform: translate(-4px, -4px); box-shadow: 4px 4px 0 color-mix(in srgb, var(--edge) 55%, transparent), 0 0 14px -6px var(--edge); outline: none; }
+  /* Lift; the colour cloud swells; the picture misregisters */
+  .card:hover, .card:focus-visible { transform: translate(-3px, -3px); outline: none; }
+  .card:hover::before, .card:focus-visible::before { inset: -11px; opacity: 1; }
   .card:hover .screen :global(img), .card:focus-visible .screen :global(img) { filter: url(#rgb-split); animation: jolt 0.3s steps(3) 1; }
   @keyframes jolt {
     0% { transform: translateX(0); }
